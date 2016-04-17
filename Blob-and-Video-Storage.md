@@ -5,7 +5,10 @@ In order to handle this requirement, we implement a blob storage system that use
 
 # Blob Storage Architecture
 
-## Blob Storage Root
+## Blob Storage Root (BSR)
 In line with our goal to support multiple development environments, we define a configuration constant `BLOB_STORAGE_ROOT` that defines the root directory to store all blob files within. This constant is defined as `BLOB_STORAGE_ROOT` in the `lazy_lecture_bot/lazy_lecture_bot/settings.py` file. It can be set to any location on the file system. By default, it is set to the `tmp` directory within the main project directory. This should be sufficient for development purposes. 
+
+## Joining the BSR
+With the BSR now in place, we now store paths in the database as *relative paths*, not absolute. 
 
 
