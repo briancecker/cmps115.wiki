@@ -15,5 +15,8 @@ The organization of the files in the blob storage is specific in order to preser
 A single table, `blob_storage`, keeps a record of files stored with a key-value lookup style table. `blob_storage` has only three columns: `blob_id`, `date_stored`, and `file_hash`. By using the `BLOB_STORAGE_ROOT` variable, `date_stored`, and `file_hash` keys we can now easily construct the absolute path to any file stored. It should be noted that the `file_hash` column is the name of the file on disk, not the hash of the name of the file. `file_hash` is the hash of the entire file stored, and the primary reason for using this system is because storing a file hash allows us to determine if we're actually storing the same file, something to be avoided, and because `blob_storage` is a table designed to store raw file location data only, not metadata. In order to store additional information about files, other tables containing metadata, such as `video_segments`, should be used *in conjunction* with `blob_storage`. For instance, `video_segments` would reference `blob_storage` in order to define the location of the file stored on disk, while `video_segments` might store data defining the time range of the video and other metadata. 
 
 # Using Blob Storage
-## `store_bsr` and `read_bsr`
+## Storing Files in Blob Storage
+To store a file in blob storage, use the `store_bsr` function provided in `modules/blob_storage.py`. 
+## Retrieving Files from Blob Storage
+To retrieve a file from blob storage, use the `read_bsr` function provided in `modules/blob_storage.py`. This function requires some form of identifying information, and then constructs the absolute path to the file on the file system as a result. A function, `find_by_hash` is also provided mostly for internal use with `store_bsr`, but it may be useful for other purposes as well. 
 
