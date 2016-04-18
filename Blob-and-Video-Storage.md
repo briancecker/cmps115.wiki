@@ -16,7 +16,8 @@ A single table, `blob_storage`, keeps a record of files stored with a key-value 
 
 # Using Blob Storage
 ## Storing Files in Blob Storage
-To store a file in blob storage, use the `store_bsr` function provided in `modules/blob_storage.py`. 
+To store a file in blob storage, use the `store_bsr` function provided in `modules/blob_storage.py`. **Important:** It is not the responsibility of the blog storage system to check if the data beind stored is a duplicate of already stored data. This requires database interaction and creates a circular dependency between the database and blob storage. In many cases, it might be smart to first check the database for already existing `file_hash` entries. In order to hash a file without storing it, use the `file_to_hashed_name` function in `blob_storage.py`. 
+
 ## Retrieving Files from Blob Storage
 To retrieve a file from blob storage, use the `read_bsr` function provided in `modules/blob_storage.py`. This function requires some form of identifying information, and then constructs the absolute path to the file on the file system as a result. A function, `find_by_hash` is also provided mostly for internal use with `store_bsr`, but it may be useful for other purposes as well. 
 
