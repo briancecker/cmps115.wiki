@@ -1,6 +1,9 @@
 #What is a Video Pipeline?
 Because we may want to support various voice-to-text services, we define an abstract class `VideoPipeline` class in order to encapsulate the similarities and definition that all video pipelines should follow. Each class deriving `VideoPipeline` needs provide both a `AudioSegmenter` and an `AudioTranscriber`.
 
+#Using a `VideoPipeline` Object
+Any object of the `VideoPipeline` class provides a `process_video(video)` method which can be called with a video file path as an argument in order to process the entirety of the video. This includes stipping audio from the video, saving the video and audio in the database, segmenting the audio, transcribing the audio, and storing the transcriptions. Note that it is not guaranteed that when the `process_video` method returns that the video will be done processing. The method will return a `Videos` database object, and one should check if the `Videos.finished_processing` field is set to `true` in order to determine that the video has finished being processed. 
+
 #Implementing a `VideoPipeline`
 In order to implement a `VideoPipeline`, one only needs to set the `VideoPipeline.audio_segmenter` and `VideoPipeline.audio_transcriber` to instances of `AudioSegmenter` and `AudioTranscriber`, respectively. You might do this easily in the `__init__(self)` method.
 
