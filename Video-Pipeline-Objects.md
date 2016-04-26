@@ -29,3 +29,4 @@ The resulting dictionary pattern is given below:
       ]
     }
      
+Utterances are groups of speech within a transcript, and tokens are single units or words within an utterance. Note that all times are with reference to the entire audio file. **Utterances and tokens are optional, but you must include at least the empty list for utterances!**.
