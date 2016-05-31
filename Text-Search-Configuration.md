@@ -1,5 +1,5 @@
 
-############### Search Configuration
+############### Header 10 Search Configuration
 
 Setting up Search: Overview
 
